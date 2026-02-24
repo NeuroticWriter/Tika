@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <h:head>
+        <title>Edit Student</title>
+        <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+    <h:body>
+
+        <div class="container">
+
+            <nav class="navigation-wrap">
+                <ui:include src="includes/nav.xhtml" />
+            </nav>
+
+            <div class="right-col">
+
+
+                <h1>Edit Student</h1>
+
+                <h:messages globalOnly="true" styleClass="messages" infoClass="info" errorClass="error"/>
+
+                <h:form>
+                    <!--<h:inputHidden value="#{studentController.currentStudent.id}" />-->
+                    <h:inputHidden value="#{studentController.currentStudent.id}" />
+
+                    <div class="form-grid">
+
+                        <h:outputLabel value="Name:" for="name" />
+                        <h:inputText id="name" value="#{studentController.currentStudent.name}" required="true" requiredMessage="Name is required."/>
+                        <h:message for="name" styleClass="validation-error"/>
+
+                        <h:outputLabel value="Email:" for="email" />
+                        <h:inputText id="email" value="#{studentController.currentStudent.email}" required="true" requiredMessage="Email is required."/>
+                        <h:message for="email" styleClass="validation-error"/>
+
+                        <h:outputLabel value="Address:" for="address" />
+                        <h:inputText id="address" value="#{studentController.currentStudent.address}" required="true" requiredMessage="Address is required."/>
+                        <h:message for="address" styleClass="validation-error"/>
+
+                        <h:outputLabel value="City:" for="city" />
+                        <h:inputText id="city" value="#{studentController.currentStudent.city}" required="true" requiredMessage="City is required."/>
+                        <h:message for="city" styleClass="validation-error"/>
+
+                        <h:outputLabel value="State:" for="state" />
+                        <h:inputText id="state" value="#{studentController.currentStudent.state}" required="true" requiredMessage="State is required."/>
+                        <h:message for="state" styleClass="validation-error"/>
+
+                        <h:outputLabel value="Phone:" for="phone" />
+                        <h:inputText id="phone" value="#{studentController.currentStudent.phone}" required="true" requiredMessage="Phone is required."/>
+                        <h:message for="phone" styleClass="validation-error"/>
+
+                    </div>
+
+                    <div class="button-group df">
+                        <h:commandButton value="Update" action="#{studentController.saveStudent()}" class="btn btn-prime"/>
+                        <h:commandButton value="Cancel" action="#{studentController.cancel()}" immediate="true" styleClass="btn btn-brown"/>
+                    </div>
+                </h:form>
+            </div>
+        </div>
+
+    </h:body>
+</html>

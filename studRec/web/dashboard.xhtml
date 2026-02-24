@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <h:head>
+        <title>Student Dashboard</title>
+        <h:outputStylesheet library="css" name="styles.css"/>
+        <style>          
+            .navigation-wrap.dashboard .dash-logout-btn{
+                display:none;
+            }
+
+        </style>
+    </h:head>
+    <h:body>
+
+        <div class="container">
+
+            <nav class="navigation-wrap dashboard">                
+                <h:form class="dash-logout-btn">
+                    <h:commandButton value="Logout" action="#{loginController.logout}" />
+                </h:form>
+                <ui:include src="includes/nav.xhtml" />
+            </nav>
+
+            <div class="right-col">
+                <h1>Dashboard</h1>
+
+                <h:form id="studentListForm"> <h:messages globalOnly="true" styleClass="messages" infoClass="info" errorClass="error"/>
+                    <h:commandButton value="Add New Student" action="#{studentController.prepareCreate()}" styleClass="btn btn-prime"/>
+                    
+                    <h:dataTable value="#{studentController.allStudents}" var="student">
+                        <h:column>
+                            <f:facet name="header">ID</f:facet>
+                                #{student.id}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Name</f:facet>
+                                #{student.name}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Email</f:facet>
+                                #{student.email}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Address</f:facet>
+                                #{student.address}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">City</f:facet>
+                                #{student.city}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">State</f:facet>
+                                #{student.state}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Phone</f:facet>
+                                #{student.phone}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Actions</f:facet>
+                            <h:commandButton value="Edit" action="#{studentController.prepareEdit(student)}" styleClass="btn-sm btn-green"/>
+
+                            <h:commandButton value="Delete" action="#{studentController.deleteStudent(student.id)}" styleClass="btn-sm btn-red"
+                                             onclick="return confirm('Are you sure you want to delete student ID #{student.id}?');">
+                                <f:ajax render=":studentListForm" execute="@this"/> </h:commandButton>
+                        </h:column>
+                    </h:dataTable>
+                </h:form>
+
+                <ui:include src="includes/footer.xhtml" />
+
+            </div>
+
+        </div>
+
+    </h:body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"> 
+    <h:head>
+        <title>Submit New Application</title>
+        <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+    <h:body>
+
+        <div class="container">
+            <nav class="navigation-wrap">
+                <ui:include src="includes/nav.xhtml" />
+            </nav>
+
+            <div class="right-col">
+                <h1>Submit New Application</h1>
+
+                <h:messages globalOnly="true" infoClass="infoMessage" errorClass="errorMessage"/>
+
+                <h:form>
+                    <!--<h:panelGrid columns="3" cellpadding="5">-->
+                    <div class="form-grid">
+                        <h:outputLabel for="applicationDate" value="Application Date:"/>
+                        <h:inputText id="applicationDate" value="#{applicationController.newApplication.applicationDate}" required="true" p:type="date">
+                            <f:convertDateTime pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        <h:message for="applicationDate" style="color: red;"/>
+
+                        <h:outputLabel for="student" value="Student:"/>
+                        <h:selectOneMenu id="student" value="#{applicationController.selectedStudentId}" required="true">
+                            <f:selectItem itemLabel="-- Select Student --" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{applicationController.studentList}" var="student"
+                                           itemLabel="#{student.name}" itemValue="#{student.id}"/>
+                        </h:selectOneMenu>
+                        <h:message for="student" style="color: red;"/>
+
+                        <h:outputLabel for="course" value="Course:"/>
+                        <h:selectOneMenu id="course" value="#{applicationController.selectedCourseId}" required="true">
+                            <f:selectItem itemLabel="-- Select Course --" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{applicationController.courseList}" var="course"
+                                           itemLabel="#{course.courseName} (#{course.courseCode})" itemValue="#{course.courseId}"/>
+                        </h:selectOneMenu>
+                        <h:message for="course" style="color: red;"/>
+
+                        <h:outputLabel for="status" value="Status:"/>
+                        <h:selectOneMenu id="status" value="#{applicationController.newApplication.status}" required="true">
+                            <f:selectItem itemLabel="-- Select Status --" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{applicationController.statusOptions}"/>
+                        </h:selectOneMenu>
+                        <h:message for="status" style="color: red;"/>
+                    <!--</h:panelGrid>-->
+                    </div>
+                    <div class="button-group df">
+                        <h:commandButton value="Submit Application" action="#{applicationController.submitApplication()}" styleClass="btn btn-prime"/>
+                        <h:commandButton value="Cancel" action="applications?faces-redirect=true" immediate="true" styleClass="btn btn-brown"/>
+                    </div>    
+                </h:form>
+
+                <ui:include src="includes/footer.xhtml" />
+
+            </div>
+
+        </div>
+
+    </h:body>
+</html>

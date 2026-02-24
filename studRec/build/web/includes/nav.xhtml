@@ -1,0 +1,82 @@
+<!--<ul xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <li>
+        <h:link value="Dashboard" outcome="dashboard.xhtml" />
+    </li>
+    
+    <li>
+        <h:link value="Manage Courses" outcome="courses.xhtml" />
+    </li>
+
+    <li>
+        <h:link value="Manage Applications" outcome="applications.xhtml" />
+    </li>
+    
+    <li>
+        <h:form id="logoutForm">
+            <h:commandButton value="Logout" action="#{loginController.logout()}" styleClass="logout-button"/>
+        </h:form>
+    </li>    
+
+</ul>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(function () {
+    const currentPage = window.location.pathname.split("/").pop(); // gets filename like 'dashboard.xhtml'
+    
+    $("li h\\:link").each(function () {
+      const pageLink = $(this).attr("href"); // href like 'dashboard.xhtml'
+      
+      if (pageLink === currentPage) {
+        $(this).closest("li").addClass("active");
+      }
+    });
+  });
+</script>-->
+
+
+<ui:composition 
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <img src="resources/images/logo.png" alt="Site Logo" class="logo" />
+    <h6>Welcome, Admin</h6>
+    <ul class="df">
+      <li><h:link value="Dashboard" outcome="dashboard.xhtml" /></li>
+      <li><h:link value="Manage Courses" outcome="courses.xhtml" /></li>
+      <li><h:link value="Manage Applications" outcome="applications.xhtml" /></li>
+      <li>
+        <h:form id="logoutForm">
+            <h:commandButton value="Logout" action="#{loginController.logout()}" styleClass="btn btn-logout"/>
+        </h:form>
+    </li>
+    </ul>
+
+    <h:outputScript library="js" name="jquery-3.6.0.min.js" target="body" />
+    
+    <script>
+      $(function () {
+        const currentPage = window.location.pathname.split("/").pop();
+        $("li a").each(function () {
+          const pageLink = $(this).attr("href");
+          if (pageLink === currentPage) {
+            $(this).closest("li").addClass("active");
+          }
+        });
+      });
+    </script>
+
+</ui:composition>
+
+
+
+
+
+
+
+
+
+
